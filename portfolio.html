@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<!-- portfolio.html — СТРАНИЦА «ПОРТФОЛИО»: 3 карточки с фото и описанием -->
+<html lang="ru"> <!-- lang="ru": сайт на русском -->
+<head>
+  <meta charset="UTF-8"> <!-- кодировка, чтобы русские буквы отображались правильно -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- масштаб на телефоне -->
+  <title>Портфолио — TimeFrame</title> <!-- текст на вкладке браузера -->
+  <meta name="description" content="TimeFrame — street photo и персональное портфолио.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"> <!-- подключаем дизайн -->
+  <script src="script.js" defer></script> <!-- подключаем анимации; defer = после загрузки страницы -->
+</head>
+<body>
+
+  <!-- ШАПКА: матовое стекло со вкладками. Одинаковая на всех страницах -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">T</span>
+        <span>TimeFrame</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Главная</a>
+        <a href="about.html">О мне</a>
+        <a href="photos.html">Фото</a>
+        <a href="portfolio.html" class="active">Портфолио</a>
+        <a href="reviews.html">Отзывы</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section>
+      <a href="index.html" class="back-link">← На главную</a>
+      <div class="reveal">
+        <span class="eyebrow">Портфолио</span>
+        <h1>Примеры <span class="highlight">моих работ</span></h1>
+        <p class="glow-scroll">Небольшая подборка проектов. Замените описания и фото на свои.</p>
+      </div>
+      <!-- 3 КАРТОЧКИ: фото + название + описание -->
+      <div class="cards-3" style="margin-top:30px">
+        <article class="card glass reveal">
+          <div class="card-img"><img src="images/work1.jpg" alt="Проект 1"></div> <!-- ваше фото: images/work1.jpg -->
+          <div class="card-body">
+            <h3>Название проекта 1</h3>
+            <p>Короткое описание: что это за проект и что вы в нём делали.</p>
+          </div>
+        </article>
+
+        <article class="card glass reveal">
+          <div class="card-img"><img src="images/work2.jpg" alt="Проект 2"></div> <!-- ваше фото: images/work2.jpg -->
+          <div class="card-body">
+            <h3>Название проекта 2</h3>
+            <p>Короткое описание: что это за проект и что вы в нём делали.</p>
+          </div>
+        </article>
+
+        <article class="card glass reveal">
+          <div class="card-img"><img src="images/work3.jpg" alt="Проект 3"></div> <!-- ваше фото: images/work3.jpg -->
+          <div class="card-body">
+            <h3>Название проекта 3</h3>
+            <p>Короткое описание: что это за проект и что вы в нём делали.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">© 2026 TimeFrame</footer>
+
+  <!-- Медленно движущийся свет внизу (анимация в style.css) -->
+  <div class="light-bar"></div>
+
+</body>
+</html>

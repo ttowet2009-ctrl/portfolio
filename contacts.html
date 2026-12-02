@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!-- contacts.html — СТРАНИЦА «КОНТАКТЫ»: почта и соцсети -->
+<html lang="ru"> <!-- lang="ru": сайт на русском -->
+<head>
+  <meta charset="UTF-8"> <!-- кодировка, чтобы русские буквы отображались правильно -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- масштаб на телефоне -->
+  <title>Контакты — TimeFrame</title> <!-- текст на вкладке браузера -->
+  <meta name="description" content="TimeFrame — street photo и персональное портфолио.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"> <!-- подключаем дизайн -->
+  <script src="script.js" defer></script> <!-- подключаем анимации; defer = после загрузки страницы -->
+</head>
+<body>
+
+  <!-- ШАПКА: матовое стекло со вкладками. Одинаковая на всех страницах -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">T</span>
+        <span>TimeFrame</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Главная</a>
+        <a href="about.html">Обо мне</a>
+        <a href="photos.html">Фото</a>
+        <a href="portfolio.html">Портфолио</a>
+        <a href="reviews.html">Отзывы</a>
+        <a href="contacts.html" class="active">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section>
+      <a href="index.html" class="back-link">← На главную</a>
+      <div class="contact-box glass reveal">
+        <span class="eyebrow">Контакты</span>
+        <h1>Давайте <span class="highlight">свяжемся</span></h1>
+        <p class="glow-scroll">Напишите мне, если хотите обсудить съёмку, проект или просто поздороваться.</p>
+
+        <div class="contact-list">
+          <!-- mailto: — открывает почтовую программу -->
+          <a href="mailto:your@email.com" class="glow-link">✉ tima122333zz@gmail.com</a>
+          <!-- target="_blank" — новая вкладка; rel="noopener noreferrer" — защита при переходе на чужой сайт -->
+          <a href="https://t.me/your_nick" target="_blank" rel="noopener noreferrer" class="glow-link">✈ Telegram: @zydlvv_77</a>
+          <a href="https://instagram.com/your_nick" target="_blank" rel="noopener noreferrer" class="glow-link">◎ Instagram: @zydlvv_77</a>
+          <a href="https://github.com/your_nick" target="_blank" rel="noopener noreferrer" class="glow-link">⌘ GitHub: your_nick</a>
+          <a href="support.html" target="_blank" rel="noopener noreferrer" class="glow-link"><3 Поддержка: </a> <img src="images/qr/qr.jpg">
+        </div>
+
+        <a href="mailto:tima122333zz@gmail.com" class="btn-3d">Написать мне</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">© 2026 TimeFrame</footer>
+
+  <!-- Медленно движущийся свет внизу (анимация в style.css) -->
+  <div class="light-bar"></div>
+
+</body>
+</html>

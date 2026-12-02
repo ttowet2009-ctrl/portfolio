@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<!-- reviews.html — СТРАНИЦА «ОТЗЫВЫ»: место для настоящих отзывов (без выдуманных) -->
+<html lang="ru"> <!-- lang="ru": сайт на русском -->
+<head>
+  <meta charset="UTF-8"> <!-- кодировка, чтобы русские буквы отображались правильно -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- масштаб на телефоне -->
+  <title>Отзывы — TimeFrame</title> <!-- текст на вкладке браузера -->
+  <meta name="description" content="TimeFrame — street photo и персональное портфолио.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"> <!-- подключаем дизайн -->
+  <script src="script.js" defer></script> <!-- подключаем анимации; defer = после загрузки страницы -->
+</head>
+<body>
+
+  <!-- ШАПКА: матовое стекло со вкладками. Одинаковая на всех страницах -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">T</span>
+        <span>TimeFrame</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Главная</a>
+        <a href="about.html">О мне</a>
+        <a href="photos.html">Фото</a>
+        <a href="portfolio.html">Портфолио</a>
+        <a href="reviews.html" class="active">Отзывы</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section>
+      <a href="index.html" class="back-link">← На главную</a>
+      <div class="reveal">
+        <span class="eyebrow">Отзывы</span>
+        <h1>Слова <span class="highlight">реальных людей</span></h1>
+        <p class="glow-scroll">Здесь будут только настоящие отзывы тех, с кем я работал или кто видел мои фото.</p>
+      </div>
+
+      <!-- ПУСТОЕ СОСТОЯНИЕ: пока нет отзывов, показываем эту карточку.
+           Когда появится первый настоящий отзыв — удалите эту карточку и вставьте шаблон ниже. -->
+      <div class="empty-state glass reveal">
+        <div class="emoji">💬</div>
+        <h3>Пока здесь пусто</h3>
+        <p>Станьте первым, кто оставит отзыв. Напишите мне, и с вашего разрешения я опубликую его здесь.</p>
+        <a href="mailto:ziyodulloyevtemurbek775544@email.com?subject=Отзыв%20о%20TimeFrame" class="btn-3d">Оставить отзыв</a>
+      </div>
+
+      <!-- ШАБЛОН ОТЗЫВА (раскомментируйте и вставьте внутрь блока .reviews-grid):
+      <div class="reviews-grid">
+        <article class="review glass reveal">
+          <p>Текст настоящего отзыва.</p>
+          <p class="author">Имя автора</p>
+        </article>
+      </div>
+      -->
+    </section>
+
+  </main>
+
+  <footer class="site-footer">© 2026 TimeFrame</footer>
+
+  <!-- Медленно движущийся свет внизу (анимация в style.css) -->
+  <div class="light-bar"></div>
+
+</body>
+</html>

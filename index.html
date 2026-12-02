@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<!-- index.html — ГЛАВНАЯ СТРАНИЦА: приветствие, 3D-кнопки разделов, краткие блоки -->
+<html lang="ru"> <!-- lang="ru": сайт на русском -->
+<head>
+  <meta charset="UTF-8"> <!-- кодировка, чтобы русские буквы отображались правильно -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- масштаб на телефоне -->
+  <title>TimeFrame — street photo и портфолио</title> <!-- текст на вкладке браузера -->
+  <meta name="description" content="TimeFrame — street photo и персональное портфолио.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"> <!-- подключаем дизайн -->
+  <script src="script.js" defer></script> <!-- подключаем анимации; defer = после загрузки страницы -->
+</head>
+<body>
+
+  <!-- ШАПКА: матовое стекло со вкладками. Одинаковая на всех страницах -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">T</span>
+        <span>TimeFrame</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="active">Главная</a>
+        <a href="about.html">О мне</a>
+        <a href="photos.html">Фото</a>
+        <a href="portfolio.html">Портфолио</a>
+        <a href="reviews.html">Отзывы</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- HERO: заголовок слева, фото справа (как в Nova Studio, но без оценок) -->
+    <section class="hero-grid">
+      <div class="reveal">
+        <span class="eyebrow">Street photo · Веб</span>
+        <h1>Ловлю <span class="highlight">моменты</span> и сохраняю их</h1>
+        <p class="glow-scroll">Я снимаю уличную жизнь: людей, свет и случайные сцены, которые длятся секунду. Здесь вы найдёте мои фотографии, проекты и способы связаться.</p>
+
+        <div class="hero-actions">
+          <a href="photos.html" class="btn-3d">Смотреть фото</a>
+          <a href="contacts.html" class="btn-3d btn-glass">Связаться</a>
+        </div>
+
+        <!-- ЦИФРЫ: замените на свои (или удалите блок целиком) -->
+        <div class="hero-stats">
+          <div class="stat"><strong>00+</strong><span>кадров в коллекции</span></div>
+          <div class="stat"><strong>00</strong><span>городов</span></div>
+          <div class="stat"><strong>1</strong><span>камера и много улиц</span></div>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="floating-panel glass">
+          <div class="mini-title">Сейчас снимаю</div>
+          <strong>Улицы и люди</strong>
+          <p>Короткая подпись о том, что вы снимаете. Замените на свою.</p>
+        </div>
+        <!-- ВАШИ ФОТО: images/hero-1.jpg и images/hero-2.jpg -->
+        <div class="image-card large"><img src="images/hero-1.jpg" alt="Уличное фото"></div>
+        <div class="image-card small"><img src="images/hero-2.jpg" alt="Уличное фото"></div>
+      </div>
+    </section>
+
+    <!-- 3D-КНОПКИ: каждая открывает отдельную страницу -->
+    <section class="reveal">
+      <div class="section-head">
+        <span class="eyebrow">Разделы</span>
+        <h2 class="section-title">Куда заглянем?</h2>
+      </div>
+      <div class="menu-grid">
+        <a href="photos.html" class="btn-3d wide">📷 Street photo</a>
+        <a href="about.html" class="btn-3d btn-blue">О мне</a>
+        <a href="portfolio.html" class="btn-3d btn-green">Портфолио</a>
+        <a href="reviews.html" class="btn-3d btn-glass">Отзывы</a>
+        <a href="contacts.html" class="btn-3d">Контакты</a>
+      </div>
+    </section>
+
+    <!-- ЧЕМ Я ЗАНИМАЮСЬ: 3 карточки (замените тексты) -->
+    <section>
+      <div class="section-head reveal">
+        <span class="eyebrow">Чем занимаюсь</span>
+        <h2 class="section-title">Фото, код и учёба</h2>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card glass reveal">
+          <div class="feature-icon">📷</div>
+          <h3>Street photo</h3>
+          <p>Уличная фотография: люди, архитектура, свет. Снимаю в разных городах.</p>
+        </div>
+        <div class="feature-card glass reveal">
+          <div class="feature-icon">◎</div>
+          <h3>Веб-разработка</h3>
+          <p>Делаю сайты на HTML и CSS, пишу скрипты на Python.</p>
+        </div>
+        <div class="feature-card glass reveal">
+          <div class="feature-icon">▣</div>
+          <h3>Учу программирование</h3>
+          <p>Прокачиваю навыки программирования и делюсь результатами.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- О МНЕ (коротко): фото + список -->
+    <section>
+      <div class="about-grid">
+        <div class="about-image glass reveal"><img src="images/me.jpg" alt="Моё фото"></div>
+        <div class="reveal">
+          <span class="eyebrow">Обо мне</span>
+          <h2 class="section-title">детали есть везде</h2>
+          <p class="glow-scroll">Снимать фото всегда было моим хобби. Не смотря на то что, у меня нет профессионалного фотоаппарата или каких либо профессиональных инструментов, я могу показать вам некоторые результаты снимков на камеру телефона.</p>
+          <ul class="about-list">
+            <li><span class="check">✓</span><div><strong>Снимаю честно</strong><br>только живые моменты.</div></li>
+            <li><span class="check">✓</span><div><strong>Люблю свет</strong><br>Ловлю то, как он меняет обычные сцены.</div></li>
+            <li><span class="check">✓</span><div><strong>Учусь постоянно</strong><br>И в фотографии, и в программировании.</div></li>
+          </ul>
+          <p style="margin-top:28px"><a href="about.html" class="btn-3d btn-blue">Подробнее обо мне</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ПРЕВЬЮ STREET PHOTO: 3 фото, ведут на страницу photos.html -->
+    <section>
+      <div class="section-head reveal">
+        <span class="eyebrow">Street photo</span>
+        <h2 class="section-title">Несколько кадров</h2>
+      </div>
+      <div class="gallery-grid">
+        <a href="photos.html" class="gallery-item glass reveal">
+          <div class="gallery-thumb"><img src="images/work1.jpg" alt="Кадр 1"></div>
+          <div class="gallery-caption"><strong>reality</strong><span>Ташкент · 2024</span></div>
+        </a>
+        <a href="photos.html" class="gallery-item glass reveal">
+          <div class="gallery-thumb"><img src="images/work2.jpg" alt="Кадр 2"></div>
+          <div class="gallery-caption"><strong>Tea time</strong><span>Ташкент · 2026</span></div>
+        </a>
+        <a href="photos.html" class="gallery-item glass reveal">
+          <div class="gallery-thumb"><img src="images/work3.jpg" alt="Кадр 3"></div>
+          <div class="gallery-caption"><strong>F1 theme</strong><span>Ташкент · 2026</span></div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ПРИЗЫВ К ДЕЙСТВИЮ -->
+    <section>
+      <div class="cta glass reveal">
+        <div>
+          <span class="eyebrow">Связь</span>
+          <h3>Хотите обсудить или спросить что-то?</h3>
+          <p>Напишите мне — отвечу, как только смогу.</p>
+        </div>
+        <a href="contacts.html" class="btn-3d">Написать</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">© 2026 TimeFrame</footer>
+
+  <!-- Медленно движущийся свет внизу (анимация в style.css) -->
+  <div class="light-bar"></div>
+
+</body>
+</html>

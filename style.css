@@ -1,0 +1,363 @@
+/* =====================================================
+   style.css — ВЕСЬ ДИЗАЙН TimeFrame (тёмно-синий + фиолетовый)
+   Подключается в каждой странице: <link rel="stylesheet" href="style.css">
+   Палитра взята из дизайна Nova Studio — других цветов нет.
+   ===================================================== */
+
+/* ---------- 1. ПЕРЕМЕННЫЕ (цвета) ----------
+   Записали цвет один раз — дальше пишем var(--имя). Хотите сменить цвет? Меняйте тут. */
+:root {
+  --bg-1: #07111f;                    /* тёмно-синий фон (начало градиента) */
+  --bg-2: #0d1729;                    /* тёмно-синий фон (конец градиента) */
+  --border: rgba(255, 255, 255, 0.12);/* рамка стекла */
+  --text: #edf5ff;                    /* основной текст */
+  --muted: #9fb0cf;                   /* второстепенный текст */
+  --primary: #7c3aed;                 /* фиолетовый */
+  --primary-2: #3b82f6;               /* синий */
+  --accent: #22c55e;                  /* зелёный (галочки, одна из кнопок) */
+  --light: #d6c2ff;                   /* светло-фиолетовый для свечения */
+  --light-2: #7dd3fc;                 /* светло-голубой для свечения */
+}
+
+/* ---------- 2. ОСНОВА ---------- */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }       /* плавная прокрутка по якорям */
+
+body {
+  margin: 0;
+  font-family: "Inter", system-ui, sans-serif;
+  color: var(--text);
+  line-height: 1.7;
+  /* два цветных пятна по углам + общий градиент */
+  background:
+    radial-gradient(circle at top left, rgba(124, 58, 237, 0.35), transparent 22%),
+    radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.3), transparent 18%),
+    linear-gradient(135deg, var(--bg-1), var(--bg-2));
+  background-attachment: fixed;         /* фон не двигается при прокрутке */
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }  /* убираем подчёркивание ссылок */
+
+.container { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+main section { padding: 70px 0; }
+main > section:first-child { padding-top: 56px; }
+
+/* ---------- 3. МАТОВОЕ СТЕКЛО ----------
+   backdrop-filter: blur() размывает всё, что лежит ПОД блоком — так получается стекло. */
+.glass {
+  border: 1px solid var(--border);
+  background: rgba(20, 27, 41, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);  /* блик по верхнему краю */
+}
+
+/* ---------- 4. 3D-КНОПКИ ----------
+   Объём — это плотная нижняя тень без размытия (0 7px 0 цвет).
+   При нажатии (:active) кнопка сдвигается вниз — как будто её вдавили. */
+.btn-3d {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 30px;
+  border: none;
+  border-radius: 18px;
+  font: inherit;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  box-shadow:
+    0 7px 0 #3b1d7a,                           /* «толщина» кнопки */
+    0 16px 28px rgba(15, 23, 42, 0.45),        /* тень на фоне */
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);    /* блик сверху */
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.2s ease;
+}
+.btn-3d:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.1);
+  box-shadow:
+    0 10px 0 #3b1d7a,
+    0 22px 34px rgba(15, 23, 42, 0.5),
+    0 0 30px rgba(124, 58, 237, 0.55),         /* свечение */
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.btn-3d:active {
+  transform: translateY(6px);                  /* вдавили */
+  box-shadow: 0 1px 0 #3b1d7a, 0 6px 12px rgba(15, 23, 42, 0.5),
+              inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Синяя */
+.btn-blue { background: linear-gradient(135deg, var(--primary-2), #2f6fdb);
+  box-shadow: 0 7px 0 #1e3a8a, 0 16px 28px rgba(15, 23, 42, 0.45), inset 0 1px 0 rgba(255,255,255,0.4); }
+.btn-blue:hover { box-shadow: 0 10px 0 #1e3a8a, 0 22px 34px rgba(15, 23, 42, 0.5),
+  0 0 30px rgba(59, 130, 246, 0.55), inset 0 1px 0 rgba(255,255,255,0.4); }
+.btn-blue:active { box-shadow: 0 1px 0 #1e3a8a, 0 6px 12px rgba(15, 23, 42, 0.5); }
+
+/* Зелёная */
+.btn-green { color: #04210f; background: linear-gradient(135deg, var(--accent), #34d399);
+  box-shadow: 0 7px 0 #14532d, 0 16px 28px rgba(15, 23, 42, 0.45), inset 0 1px 0 rgba(255,255,255,0.5); }
+.btn-green:hover { box-shadow: 0 10px 0 #14532d, 0 22px 34px rgba(15, 23, 42, 0.5),
+  0 0 30px rgba(34, 197, 94, 0.5), inset 0 1px 0 rgba(255,255,255,0.5); }
+.btn-green:active { box-shadow: 0 1px 0 #14532d, 0 6px 12px rgba(15, 23, 42, 0.5); }
+
+/* Стеклянная */
+.btn-glass { background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+  border: 1px solid rgba(255,255,255,0.14);
+  box-shadow: 0 7px 0 rgba(0, 0, 0, 0.45), 0 16px 28px rgba(15, 23, 42, 0.4), inset 0 1px 0 rgba(255,255,255,0.3); }
+.btn-glass:hover { box-shadow: 0 10px 0 rgba(0, 0, 0, 0.45), 0 22px 34px rgba(15, 23, 42, 0.5),
+  0 0 30px rgba(214, 194, 255, 0.35), inset 0 1px 0 rgba(255,255,255,0.3); }
+.btn-glass:active { box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45), 0 6px 12px rgba(15, 23, 42, 0.5); }
+
+/* ---------- 5. ШАПКА С ВКЛАДКАМИ (верхнее матовое стекло) ---------- */
+.site-header {
+  position: sticky;                    /* прилипает к верху при прокрутке */
+  top: 0;
+  z-index: 50;
+  padding: 14px 0;
+  background: rgba(7, 17, 31, 0.4);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+
+.brand { display: inline-flex; align-items: center; gap: 12px; font-weight: 800; letter-spacing: 0.04em; }
+.brand-mark {
+  width: 42px; height: 42px; display: grid; place-items: center;
+  border-radius: 14px; font-size: 1.2rem;
+  background: linear-gradient(135deg, var(--primary), var(--primary-2));
+  box-shadow: 0 14px 22px rgba(124, 58, 237, 0.38), inset 0 1px 0 rgba(255,255,255,0.4);
+}
+
+.nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.nav-links a {                          /* вкладка-ссылка: светится при наведении */
+  padding: 8px 14px;
+  border-radius: 12px;
+  color: var(--muted);
+  font-weight: 500;
+  transition: color 0.25s, text-shadow 0.25s, background 0.25s;
+}
+.nav-links a:hover {
+  color: var(--text);
+  text-shadow: 0 0 14px rgba(214, 194, 255, 0.9);
+  background: rgba(124, 58, 237, 0.14);
+}
+.nav-links a.active {                   /* текущая вкладка */
+  color: var(--text);
+  background: rgba(124, 58, 237, 0.2);
+  box-shadow: inset 0 0 0 1px rgba(124, 58, 237, 0.4);
+}
+
+/* ---------- 6. ТЕКСТ ---------- */
+h1 { font-size: clamp(2.6rem, 6vw, 5rem); line-height: 0.98; letter-spacing: -0.05em; margin: 22px 0 18px; }
+h2, .section-title { font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.08; margin: 0 0 18px; }
+h3 { margin: 0 0 10px; font-size: 1.3rem; }
+p { margin: 0 0 14px; color: var(--muted); font-size: 1.05rem; line-height: 1.8; }
+
+.highlight {                            /* слово с градиентом */
+  background: linear-gradient(135deg, var(--light), var(--light-2));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.eyebrow {                              /* маленькая плашка над заголовком */
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 9px 14px; border-radius: 999px;
+  background: rgba(124, 58, 237, 0.12);
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  color: #d9c8ff; font-size: 0.78rem; font-weight: 600;
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.back-link { display: inline-block; margin-bottom: 18px; color: var(--muted); transition: color .25s, text-shadow .25s; }
+.back-link:hover, .glow-link:hover { color: var(--text); text-shadow: 0 0 16px rgba(125, 211, 252, 0.8); }
+.glow-link { transition: color .25s, text-shadow .25s; }
+
+/* ---------- 7. МЯГКИЙ СВЕТ ПРИ ПРОКРУТКЕ ----------
+   class="glow-scroll": когда текст в центре экрана, скрипт добавляет .lit — текст светится. */
+.glow-scroll { transition: color 1s ease, text-shadow 1s ease; }
+.glow-scroll.lit { color: var(--text); text-shadow: 0 0 24px rgba(124, 58, 237, 0.65), 0 0 6px rgba(125, 211, 252, 0.25); }
+
+/* Плавное появление блоков (.js добавляет скрипт — без него контент виден) */
+.js .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.js .reveal.visible { opacity: 1; transform: none; }
+
+/* ---------- 8. ГЛАВНАЯ: HERO ---------- */
+.hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 38px; align-items: center; }
+.hero-grid p { max-width: 620px; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 30px; }
+
+.hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 40px; }
+.stat { padding: 16px 14px; border-radius: 18px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); }
+.stat strong { display: block; font-size: clamp(1.4rem, 2vw, 2rem); margin-bottom: 4px; }
+.stat span { color: var(--muted); font-size: 0.8rem; }
+
+.hero-visual { position: relative; min-height: 560px; }
+.image-card {
+  position: absolute; border-radius: 30px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 24px 70px rgba(0,0,0,0.28);
+  background: linear-gradient(160deg, rgba(124,58,237,0.35), rgba(59,130,246,0.3)); /* заглушка до вставки фото */
+}
+.image-card.large { width: min(100%, 460px); height: 520px; right: 0; top: 20px; }
+.image-card.small { width: 220px; height: 240px; left: 0; bottom: 0; }
+.image-card img { width: 100%; height: 100%; object-fit: cover; }
+.floating-panel { position: absolute; left: 18px; top: 18px; width: 220px; padding: 16px; border-radius: 20px; z-index: 2; }
+.floating-panel .mini-title { color: var(--muted); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.12em; }
+.floating-panel strong { display: block; margin-top: 8px; font-size: 1.3rem; }
+.floating-panel p { margin: 8px 0 0; font-size: 0.85rem; line-height: 1.6; }
+
+/* ---------- 9. БОЛЬШИЕ 3D-КНОПКИ РАЗДЕЛОВ ---------- */
+.menu-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; padding-bottom: 10px; }
+.menu-grid .btn-3d { min-height: 110px; font-size: 1.25rem; }
+.menu-grid .wide { grid-column: 1 / -1; }
+
+/* ---------- 10. КАРТОЧКИ (услуги, портфолио) ---------- */
+.section-head { margin-bottom: 28px; }
+.features-grid, .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.feature-card { padding: 26px 22px; border-radius: 24px; transition: transform .2s ease, box-shadow .3s ease; }
+.feature-card:hover, .card:hover { transform: translateY(-6px); box-shadow: 0 30px 60px rgba(0,0,0,.35), 0 0 34px rgba(124,58,237,.25); }
+.feature-icon {
+  width: 58px; height: 58px; display: grid; place-items: center; margin-bottom: 18px;
+  border-radius: 18px; font-size: 1.4rem;
+  background: linear-gradient(135deg, rgba(124,58,237,0.28), rgba(59,130,246,0.22));
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.feature-card p { margin: 0; font-size: 1rem; line-height: 1.7; }
+
+.card { border-radius: 26px; overflow: hidden; transition: transform .3s ease, box-shadow .3s ease; }
+.card-img { aspect-ratio: 4 / 3; background: linear-gradient(160deg, rgba(124,58,237,0.3), rgba(59,130,246,0.25)); }
+.card-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.card:hover .card-img img { transform: scale(1.05); }
+.card-body { padding: 18px 20px 22px; }
+.card-body p { margin: 0; font-size: 0.97rem; }
+
+/* ---------- 11. БЛОК «О МНЕ» ---------- */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 38px; align-items: center; }
+.about-image { min-height: 480px; border-radius: 30px; overflow: hidden;
+  background: linear-gradient(160deg, rgba(124,58,237,0.3), rgba(59,130,246,0.25)); }
+.about-image img { width: 100%; height: 100%; min-height: 480px; object-fit: cover; }
+.about-list { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 18px; }
+.about-list li { display: flex; gap: 14px; color: var(--muted); line-height: 1.7; }
+.check { width: 24px; height: 24px; border-radius: 8px; display: grid; place-items: center; flex-shrink: 0;
+  color: #fff; font-weight: 800; background: linear-gradient(135deg, var(--accent), #34d399); }
+
+.profile { display: grid; grid-template-columns: 340px 1fr; gap: 40px; align-items: start; padding: 34px; border-radius: 30px; }
+.photo-frame { border-radius: 24px; overflow: hidden; aspect-ratio: 4 / 5;
+  background: linear-gradient(160deg, rgba(124,58,237,0.35), rgba(59,130,246,0.3));
+  border: 1px solid var(--border); box-shadow: 0 20px 50px rgba(0,0,0,.4), 0 0 40px rgba(124,58,237,.2); }
+.photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+.id-badge { display: inline-block; margin-top: 16px; padding: 8px 16px; border-radius: 12px;
+  font-family: "Courier New", monospace; letter-spacing: .08em; color: var(--light);
+  background: rgba(124,58,237,.14); border: 1px solid rgba(124,58,237,.35); }
+
+/* ---------- 12. ПРЕВЬЮ ГАЛЕРЕИ НА ГЛАВНОЙ ---------- */
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.gallery-item { display: block; overflow: hidden; border-radius: 26px; transition: transform .3s ease, box-shadow .3s ease; }
+.gallery-item:hover { transform: translateY(-6px); box-shadow: 0 30px 60px rgba(0,0,0,.35), 0 0 34px rgba(59,130,246,.25); }
+.gallery-thumb { aspect-ratio: 4 / 5; background: linear-gradient(160deg, rgba(124,58,237,0.3), rgba(59,130,246,0.25)); overflow: hidden; }
+.gallery-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+.gallery-item:hover img { transform: scale(1.04); }
+.gallery-caption { padding: 16px; }
+.gallery-caption strong { display: block; margin-bottom: 4px; }
+.gallery-caption span { color: var(--muted); font-size: .95rem; }
+
+/* ---------- 13. STREET PHOTO (как Pinterest) ----------
+   columns делает «кирпичную» раскладку: колонки разной высоты.
+   Фото само задаёт высоту карточки, поэтому ряды получаются неровными — как на Pinterest. */
+.chips { display: flex; flex-wrap: wrap; gap: 12px; margin: 26px 0 30px; }
+.chip { padding: 9px 18px; border-radius: 999px; font: inherit; font-size: .9rem; font-weight: 600; cursor: pointer;
+  color: var(--muted); background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12);
+  transition: color .25s, text-shadow .25s, background .25s, box-shadow .25s; }
+.chip:hover { color: var(--text); text-shadow: 0 0 12px rgba(214,194,255,.9); }
+.chip.active { color: var(--text); background: rgba(124,58,237,.25); box-shadow: inset 0 0 0 1px rgba(124,58,237,.5), 0 0 22px rgba(124,58,237,.3); }
+
+.masonry { columns: 3 260px; column-gap: 20px; }
+.pin {
+  position: relative; margin: 0 0 20px; break-inside: avoid;   /* карточка не разрывается между колонками */
+  border-radius: 22px; overflow: hidden; cursor: zoom-in;
+  background: linear-gradient(160deg, rgba(124,58,237,0.3), rgba(59,130,246,0.25));
+  border: 1px solid rgba(255,255,255,.1);
+  box-shadow: 0 16px 40px rgba(0,0,0,.28);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.pin:hover { transform: translateY(-5px); box-shadow: 0 26px 60px rgba(0,0,0,.4), 0 0 34px rgba(124,58,237,.3); }
+.pin img { width: 100%; height: auto; display: block; }
+/* Высота заглушки, пока вашего фото нет (после загрузки фото — убирается) */
+.pin.h-s { min-height: 200px; } .pin.h-m { min-height: 290px; } .pin.h-l { min-height: 380px; }
+.pin.loaded { min-height: 0; }
+.pin:not(.loaded)::before { content: "Ваше фото"; position: absolute; inset: 0; display: grid; place-items: center;
+  color: rgba(237,245,255,.45); font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; }
+.pin figcaption {                       /* подпись при наведении */
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 16px 14px;
+  background: linear-gradient(to top, rgba(7,17,31,.9), transparent);
+  font-size: .9rem; opacity: 0; transform: translateY(8px); transition: opacity .3s, transform .3s; }
+.pin:hover figcaption { opacity: 1; transform: none; }
+@media (hover: none) { .pin figcaption { opacity: 1; transform: none; } }  /* на телефоне подпись видна всегда */
+
+/* Просмотр фото на весь экран */
+.lightbox { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 24px;
+  background: rgba(7,17,31,.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  opacity: 0; visibility: hidden; transition: opacity .25s; cursor: zoom-out; }
+.lightbox.open { opacity: 1; visibility: visible; }
+.lightbox img { max-width: min(94vw, 1200px); max-height: 88vh; border-radius: 18px; box-shadow: 0 30px 90px rgba(0,0,0,.6), 0 0 60px rgba(124,58,237,.3); }
+.lightbox-close { position: absolute; top: 20px; right: 20px; width: 44px; height: 44px; border-radius: 14px; font-size: 1.1rem; cursor: pointer;
+  color: var(--text); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18); }
+
+/* ---------- 14. ОТЗЫВЫ ---------- */
+.reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 30px; }
+.review { padding: 26px; border-radius: 22px; }
+.review .author { color: var(--text); font-weight: 600; margin: 0; }
+.empty-state { padding: 40px 30px; text-align: center; border-radius: 26px; max-width: 640px; margin: 30px auto 0; }
+.empty-state .emoji { font-size: 2.4rem; margin-bottom: 10px; }
+
+/* ---------- 15. КОНТАКТЫ ---------- */
+.contact-box { padding: 34px; border-radius: 30px; }
+.contact-list { display: grid; gap: 16px; margin: 26px 0; max-width: 520px; font-size: 1.1rem; }
+
+/* CTA-блок внизу главной */
+.cta { padding: 30px; border-radius: 30px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.cta h3 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); margin: 0 0 6px; line-height: 1.15; }
+.cta p { margin: 0; }
+
+/* ---------- 16. ПОДВАЛ ---------- */
+.site-footer { padding: 30px 0 60px; text-align: center; color: var(--muted); font-size: .9rem; }
+
+/* ---------- 17. СВЕТ ВНИЗУ, МЕДЛЕННО ДВИЖЕТСЯ СЛЕВА НАПРАВО ----------
+   ::before — световое пятно внутри тонкой полосы. @keyframes двигает его по экрану. */
+.light-bar { position: fixed; left: 0; bottom: 0; width: 100%; height: 5px; overflow: hidden; pointer-events: none; z-index: 60; }
+.light-bar::before {
+  content: ""; position: absolute; top: 0; left: 0; width: 35%; height: 100%;
+  background: linear-gradient(90deg, transparent, var(--primary), var(--primary-2), transparent);
+  filter: blur(3px);
+  box-shadow: 0 0 30px 8px rgba(124, 58, 237, 0.45);
+  animation: light-move 9s linear infinite;      /* 9 секунд на проход */
+}
+@keyframes light-move { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+
+/* ---------- 18. АДАПТИВНОСТЬ ---------- */
+@media (max-width: 980px) {
+  .hero-grid, .about-grid, .features-grid, .cards-3, .gallery-grid, .profile { grid-template-columns: 1fr; }
+  .hero-visual { min-height: 480px; }
+  .image-card.large { height: 420px; }
+  .photo-frame { max-width: 320px; }
+  .cta { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 860px) { .nav { flex-direction: column; gap: 10px; } .nav-links { justify-content: center; } }
+@media (max-width: 560px) {
+  .hero-actions { flex-direction: column; align-items: stretch; }
+  .btn-3d { width: 100%; }
+  .hero-stats { grid-template-columns: 1fr; }
+  .menu-grid { grid-template-columns: 1fr; }
+  .masonry { columns: 2 140px; column-gap: 12px; }
+  .pin { margin-bottom: 12px; border-radius: 16px; }
+}
+
+/* Для тех, кто отключил анимации в системе */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+  .js .reveal { opacity: 1; transform: none; }
+}

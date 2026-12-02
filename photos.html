@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<!-- photos.html — STREET PHOTO: галерея в стиле Pinterest с фильтрами и просмотром на весь экран -->
+<html lang="ru"> <!-- lang="ru": сайт на русском -->
+<head>
+  <meta charset="UTF-8"> <!-- кодировка, чтобы русские буквы отображались правильно -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- масштаб на телефоне -->
+  <title>Street photo — TimeFrame</title> <!-- текст на вкладке браузера -->
+  <meta name="description" content="TimeFrame — street photo и персональное портфолио.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"> <!-- подключаем дизайн -->
+  <script src="script.js" defer></script> <!-- подключаем анимации; defer = после загрузки страницы -->
+</head>
+<body>
+
+  <!-- ШАПКА: матовое стекло со вкладками. Одинаковая на всех страницах -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">T</span>
+        <span>TimeFrame</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Главная</a>
+        <a href="about.html">О мне</a>
+        <a href="photos.html" class="active">Фото</a>
+        <a href="portfolio.html">Портфолио</a>
+        <a href="reviews.html">Отзывы</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section>
+      <a href="index.html" class="back-link">← На главную</a>
+      <div class="reveal">
+        <span class="eyebrow">Street photo</span>
+        <h1>Мои <span class="highlight">уличные</span> кадры</h1>
+        <p class="glow-scroll">Нажмите на фото, чтобы открыть его на весь экран. Esc или клик закрывает просмотр.</p>
+      </div>
+
+      <!-- ФИЛЬТРЫ: data-filter должен совпадать с data-cat у фото. Переименуйте как хотите -->
+      <div class="chips">
+        <button class="chip active" type="button" data-filter="all">Все</button>
+        <button class="chip" type="button" data-filter="bw">Чёрно-белое</button>
+        <button class="chip" type="button" data-filter="color">Цвет</button>
+        <button class="chip" type="button" data-filter="night">Ночь</button>
+        <button class="chip" type="button" data-filter="people">Люди</button>
+      </div>
+
+      <!-- СЕТКА КАК НА PINTEREST. Фото кладите в images/street/ с именами 01.jpg, 02.jpg ...
+           Чтобы добавить фото — скопируйте целый блок <figure>...</figure> и поменяйте номер.
+           Классы h-s / h-m / h-l влияют только на высоту заглушки, пока фото нет. -->
+      <div class="masonry">
+      <figure class="pin h-m" data-cat="bw">
+        <img src="images/street/01.jpg" alt="Street photo 1" loading="lazy">
+        <figcaption>Название кадра · Город</figcaption>
+      </figure>
+      <figure class="pin h-l" data-cat="color">
+        <img src="images/street/02.jpg" alt="Street photo 2" loading="lazy">
+        <figcaption>Название кадра · Город</figcaption>
+      </figure>
+      <figure class="pin h-s" data-cat="night">
+        <img src="images/street/03.jpg" alt="Street photo 3" loading="lazy">
+        <figcaption>Название кадра · Город</figcaption>
+      </figure>
+      <figure class="pin h-l" data-cat="people">
+        <img src="images/street/04.jpg" alt="Street photo 4" loading="lazy">
+        <figcaption>Название кадра · Город</figcaption>
+      </figure>
+      <figure class="pin h-m" data-cat="color">
+        <img src="images/street/05.jpg" alt="Street photo 5" loading="lazy">
+        <figcaption>Название кадра · Город</figcaption>
+      </figure>
+      <figure class="pin h-s" data-cat="bw">
+        <img src="images/street/06.jpg" alt="Street photo 6" loading="lazy">
+        <figcaption>Название кадра · Город</figcaption>
+      </figure>
+      <figure class="pin h-l" data-cat="night">
+        <img src="images/street/07.jpg" alt="Street photo 7" loading="lazy">
+        <figcaption>Название кадра · Город</figcaption>
+      </figure>
+      <figure class="pin h-m" data-cat="people">
+        <img src="images/street/08.jpg" alt="Street photo 8" loading="lazy">
+        <figcaption>Название кадра · Город</figcaption>
+      </figure>
+      <figure class="pin h-s" data-cat="color">
+        <img src="images/street/09.jpg" alt="Street photo 9" loading="lazy">
+        <figcaption>Название кадра · Город</figcaption>
+      </figure>
+      <figure class="pin h-l" data-cat="bw">
+        <img src="images/street/10.jpg" alt="Street photo 10" loading="lazy">
+        <figcaption>Название кадра · Город</figcaption>
+      </figure>
+      <figure class="pin h-m" data-cat="people">
+        <img src="images/street/11.jpg" alt="Street photo 11" loading="lazy">
+        <figcaption>Название кадра · Город</figcaption>
+      </figure>
+      <figure class="pin h-s" data-cat="night">
+        <img src="images/street/12.jpg" alt="Street photo 12" loading="lazy">
+        <figcaption>Название кадра · Город</figcaption>
+      </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">© 2026 TimeFrame</footer>
+
+  <!-- Медленно движущийся свет внизу (анимация в style.css) -->
+  <div class="light-bar"></div>
+
+</body>
+</html>

@@ -1,0 +1,11 @@
+<div>
+  <span id="cardNum">4916 9903 4287 4580</span>
+  <button class="btn-3d btn-glass" type="button" onclick="copyCard()">Копировать</button>
+</div>
+<script>
+  // Копирует номер карты в буфер обмена
+  function copyCard() {
+    navigator.clipboard.writeText(document.getElementById("cardNum").textContent.replace(/\s/g, ""));
+    alert("Номер скопирован");
+  }
+</script>

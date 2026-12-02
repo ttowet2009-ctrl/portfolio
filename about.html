@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!-- about.html — СТРАНИЦА «О МНЕ»: фото, ник и описание -->
+<html lang="ru"> <!-- lang="ru": сайт на русском -->
+<head>
+  <meta charset="UTF-8"> <!-- кодировка, чтобы русские буквы отображались правильно -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- масштаб на телефоне -->
+  <title>О мне — TimeFrame</title> <!-- текст на вкладке браузера -->
+  <meta name="description" content="TimeFrame — street photo и персональное портфолио.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css"> <!-- подключаем дизайн -->
+  <script src="script.js" defer></script> <!-- подключаем анимации; defer = после загрузки страницы -->
+</head>
+<body>
+
+  <!-- ШАПКА: матовое стекло со вкладками. Одинаковая на всех страницах -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">T</span>
+        <span>TimeFrame</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Главная</a>
+        <a href="about.html" class="active">О мне</a>
+        <a href="photos.html">Фото</a>
+        <a href="portfolio.html">Портфолио</a>
+        <a href="reviews.html">Отзывы</a>
+        <a href="contacts.html">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section>
+      <a href="index.html" class="back-link">← На главную</a>
+
+      <!-- Слева фото, справа текст -->
+      <div class="profile glass reveal">
+        <div>
+          <div class="photo-frame"><img src="images/me.jpg" alt="Моё фото"></div> <!-- ВАШЕ ФОТО: images/me.jpg -->
+          <span class="id-badge">@T1ma</span> <!-- замените на свой ник -->
+        </div>
+        <div>
+          <span class="eyebrow">О мне</span>
+          <h1>Немного <span class="highlight">обо мне</span></h1>
+          <!-- ВАШ ТЕКСТ О СЕБЕ -->
+          <p class="glow-scroll">Здесь расскажите о себе: кто вы, откуда, как пришли в street photo. 2–4 предложения достаточно.</p>
+          <!-- DESCRIPTION: ЧЕМ Я ЗАНИМАЮСЬ -->
+          <h2 style="font-size:1.8rem">Чем я занимаюсь</h2>
+          <p class="glow-scroll">Опишите свои занятия: снимаю уличные сцены, делаю сайты на HTML и CSS, пишу на Python, изучаю C++.</p>
+          <p style="margin-top:24px"><a href="photos.html" class="btn-3d">Смотреть мои фото</a></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">© 2026 TimeFrame</footer>
+
+  <!-- Медленно движущийся свет внизу (анимация в style.css) -->
+  <div class="light-bar"></div>
+
+</body>
+</html>
