@@ -14,7 +14,7 @@
   --muted: #9fb0cf;                   /* второстепенный текст */
   --primary: #7c3aed;                 /* фиолетовый */
   --primary-2: #3b82f6;               /* синий */
-  --accent: #22c55e;                  /* зелёный (галочки, одна из кнопок) */
+  --accent: #BDB8FF;                  /* зелёный (галочки, одна из кнопок) */
   --light: #d6c2ff;                   /* светло-фиолетовый для свечения */
   --light-2: #7dd3fc;                 /* светло-голубой для свечения */
 }
@@ -63,9 +63,9 @@ main > section:first-child { padding-top: 56px; }
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 16px 30px;
+  padding: 8px 15px;
   border: none;
-  border-radius: 18px;
+  border-radius: 8px;
   font: inherit;
   font-weight: 700;
   color: #fff;
@@ -73,13 +73,13 @@ main > section:first-child { padding-top: 56px; }
   background: linear-gradient(135deg, var(--primary), var(--primary-2));
   box-shadow:
     0 7px 0 #3b1d7a,                           /* «толщина» кнопки */
-    0 16px 28px rgba(15, 23, 42, 0.45),        /* тень на фоне */
+    0 16px 28px rgba(15, 23, 25, 0.45),        /* тень на фоне */
     inset 0 1px 0 rgba(255, 255, 255, 0.4);    /* блик сверху */
   transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.2s ease;
 }
 .btn-3d:hover {
   transform: translateY(-3px);
-  filter: brightness(1.1);
+  filter: brightness(1.5);
   box-shadow:
     0 10px 0 #3b1d7a,
     0 22px 34px rgba(15, 23, 42, 0.5),
@@ -100,16 +100,21 @@ main > section:first-child { padding-top: 56px; }
 .btn-blue:active { box-shadow: 0 1px 0 #1e3a8a, 0 6px 12px rgba(15, 23, 42, 0.5); }
 
 /* Зелёная */
-.btn-green { color: #04210f; background: linear-gradient(135deg, var(--accent), #34d399);
+.btn-green { color: #04210f; background: linear-gradient(135deg, var(--accent), #7E27C2);
   box-shadow: 0 7px 0 #14532d, 0 16px 28px rgba(15, 23, 42, 0.45), inset 0 1px 0 rgba(255,255,255,0.5); }
 .btn-green:hover { box-shadow: 0 10px 0 #14532d, 0 22px 34px rgba(15, 23, 42, 0.5),
   0 0 30px rgba(34, 197, 94, 0.5), inset 0 1px 0 rgba(255,255,255,0.5); }
 .btn-green:active { box-shadow: 0 1px 0 #14532d, 0 6px 12px rgba(15, 23, 42, 0.5); }
 
-/* Стеклянная */
-.btn-glass { background: linear-gradient(135deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
-  border: 1px solid rgba(255,255,255,0.14);
-  box-shadow: 0 7px 0 rgba(0, 0, 0, 0.45), 0 16px 28px rgba(15, 23, 42, 0.4), inset 0 1px 0 rgba(255,255,255,0.3); }
+/* glass */
+.btn-glass {background: rgba(255, 255, 255, 0);
+backdrop-filter: blur(1px) url(#lg-filter) blur(2px) saturate(1.5) brightness(1.1);
+-webkit-backdrop-filter: blur(8px) saturate(1.8) brightness(1.15) contrast(1.05);
+box-shadow:
+  inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+  inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.5),
+  inset 0 0 12px rgba(255, 255, 255, 0.2),
+  0 8px 32px rgba(0, 0, 0, 0.2);}
 .btn-glass:hover { box-shadow: 0 10px 0 rgba(0, 0, 0, 0.45), 0 22px 34px rgba(15, 23, 42, 0.5),
   0 0 30px rgba(214, 194, 255, 0.35), inset 0 1px 0 rgba(255,255,255,0.3); }
 .btn-glass:active { box-shadow: 0 1px 0 rgba(0, 0, 0, 0.45), 0 6px 12px rgba(15, 23, 42, 0.5); }
@@ -120,10 +125,14 @@ main > section:first-child { padding-top: 56px; }
   top: 0;
   z-index: 50;
   padding: 14px 0;
-  background: rgba(7, 17, 31, 0.4);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+background: rgba(255, 255, 255, 0);
+backdrop-filter: blur(1px) url(#lg-filter) blur(2px) saturate(1.5) brightness(1.1);
+-webkit-backdrop-filter: blur(8px) saturate(1.8) brightness(1.15) contrast(1.05);
+box-shadow:
+  inset 0 0 0 1px rgba(255, 255, 255, 0.15),
+  inset 1.5px 1.5px 0 rgba(255, 255, 255, 0.5),
+  inset 0 0 12px rgba(255, 255, 255, 0.2),
+  0 8px 32px rgba(0, 0, 0, 0.2);
 }
 .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 
