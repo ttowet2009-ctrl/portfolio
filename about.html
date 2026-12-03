@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<!-- about.html — СТРАНИЦА «О МНЕ»: фото, ник и описание -->
+<!-- about.html — СТРАНИЦА «Обо МНЕ»: фото, ник и описание -->
 <html lang="ru"> <!-- lang="ru": сайт на русском -->
 <head>
   <meta charset="UTF-8"> <!-- кодировка, чтобы русские буквы отображались правильно -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- масштаб на телефоне -->
-  <title>О мне — TimeFrame</title> <!-- текст на вкладке браузера -->
+  <title>Обо мне — TimeFrame</title> <!-- текст на вкладке браузера -->
   <meta name="description" content="TimeFrame — street photo и персональное портфолио.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +13,14 @@
   <script src="script.js" defer></script> <!-- подключаем анимации; defer = после загрузки страницы -->
 </head>
 <body>
+
+  <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+  <filter id="lg-filter" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feImage x="0" y="0" width="420" height="280" preserveAspectRatio="none" result="map"
+      href="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='280'%3E%3Cdefs%3E%3ClinearGradient id='Y' x1='0' x2='0' y1='7%25' y2='93%25'%3E%3Cstop offset='0' stop-color='%230F0'/%3E%3Cstop offset='1' stop-color='%23000'/%3E%3C/linearGradient%3E%3ClinearGradient id='X' x1='5%25' x2='95%25' y1='0' y2='0'%3E%3Cstop offset='0' stop-color='%23F00'/%3E%3Cstop offset='1' stop-color='%23000'/%3E%3C/linearGradient%3E%3CradialGradient id='C'%3E%3Cstop offset='.55' stop-color='%23808080'/%3E%3Cstop offset='1' stop-color='%23808080' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='420' height='280' fill='%23000080'/%3E%3Crect width='420' height='280' fill='url(%23Y)' style='mix-blend-mode:screen'/%3E%3Crect width='420' height='280' fill='url(%23X)' style='mix-blend-mode:screen'/%3E%3Crect width='420' height='280' fill='url(%23C)'/%3E%3C/svg%3E" />
+    <feDisplacementMap in="SourceGraphic" in2="map" scale="100" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+</svg>
 
   <!-- ШАПКА: матовое стекло со вкладками. Одинаковая на всех страницах -->
   <header class="site-header">
@@ -23,7 +31,7 @@
       </a>
       <nav class="nav-links">
         <a href="index.html">Главная</a>
-        <a href="about.html" class="active">О мне</a>
+        <a href="about.html" class="active">Обо мне</a>
         <a href="photos.html">Фото</a>
         <a href="portfolio.html">Портфолио</a>
         <a href="reviews.html">Отзывы</a>
@@ -44,7 +52,7 @@
           <span class="id-badge">@T1ma</span> <!-- замените на свой ник -->
         </div>
         <div>
-          <span class="eyebrow">О мне</span>
+          <span class="eyebrow">Обо мне</span>
           <h1>Немного <span class="highlight">обо мне</span></h1>
           <!-- ВАШ ТЕКСТ О СЕБЕ -->
           <p class="glow-scroll">Здесь расскажите о себе: кто вы, откуда, как пришли в street photo. 2–4 предложения достаточно.</p>
